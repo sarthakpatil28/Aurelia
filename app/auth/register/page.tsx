@@ -1,0 +1,142 @@
+'use client';
+
+import React, { useState } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import {
+  Lock,
+  Mail,
+  User,
+  ArrowRight,
+  Sparkles,
+} from 'lucide-react';
+import { GlassCard } from '@/components/ui/glass-card';
+import { GlassButton } from '@/components/ui/glass-button';
+import { GlassInput } from '@/components/ui/glass-input';
+import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
+
+export default function RegisterPage() {
+  const router = useRouter();
+  const [fullName, setFullName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
+
+  const supabaseConfigured = isSupabaseConfigured();
+
+  const handleRegister = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
+    setErrorMsg('');
+
+    if (supabaseConfigured) {
+      try {
+        const supabase = createClient();
+        const { error } = await supabase.auth.signUp({
+          email,
+          password,
+          options: {
+            data: {
+              full_name: fullName,
+            },
+          },
+        });
+        if (error) {
+          setErrorMsg(error.message);
+          setIsLoading(false);
+          return;
+        }
+      } catch (err: any) {
+        setErrorMsg(err.message || 'Registration error');
+        setIsLoading(false);
+        return;
+      }
+    }
+
+    router.push('/dashboard');
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col justify-center items-center px-4 py-12 selection:bg-indigo-500/30">
+      <div className="w-full max-w-md space-y-6">
+        <div className="text-center space-y-2">
+          <Link href="/" className="inline-flex items-center gap-2 group">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 to-blue-500 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-indigo-500/30">
+              A
+            </div>
+            <span className="font-extrabold text-xl tracking-tight text-zinc-900 dark:text-white">
+              AURELIA
+            </span>
+          </Link>
+          <h2 className="text-xl font-bold text-zinc-900 dark:text-white">
+            Create Your Wealth Vault
+          </h2>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">
+            Join the new standard of personal finance management in India.
+          </p>
+        </div>
+
+        <GlassCard className="!p-8 space-y-5 border border-white/20 dark:border-white/10 shadow-2xl">
+          {errorMsg && (
+            <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-xs">
+              {errorMsg}
+            </div>
+          )}
+
+          <form onSubmit={handleRegister} className="space-y-4">
+            <GlassInput
+              label="Full Legal Name"
+              type="text"
+              required
+              placeholder="e.g. Sarthak Sharma"
+              icon={<User className="w-4 h-4" />}
+              value={fullName}
+              onChange={(e) => setFullName(e.target.value)}
+            />
+
+            <GlassInput
+              label="Email Address"
+              type="email"
+              required
+              placeholder="sarthak@example.com"
+              icon={<Mail className="w-4 h-4" />}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+
+            <GlassInput
+              label="Set Password"
+              type="password"
+              required
+              placeholder="••••••••"
+              icon={<Lock className="w-4 h-4" />}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+
+            <GlassButton
+              type="submit"
+              variant="primary"
+              disabled={isLoading}
+              className="w-full !py-2.5"
+            >
+              <span>{isLoading ? 'Creating Account...' : 'Get Started'}</span>
+              <ArrowRight className="w-4 h-4" />
+            </GlassButton>
+          </form>
+
+          <div className="text-center text-xs text-zinc-500 dark:text-zinc-400 pt-2">
+            Already registered?{' '}
+            <Link
+              href="/auth/login"
+              className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+            >
+              Sign In Instead
+            </Link>
+          </div>
+        </GlassCard>
+      </div>
+    </div>
+  );
+}

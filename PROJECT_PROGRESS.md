@@ -26,9 +26,9 @@
 - [x] Financial Calendar (`/calendar`) with Scheduled Inflows/Outflows
 - [x] AI Financial Assistant (`/assistant` & `/api/assistant`) with Gemini API & Local Financial Engine
 - [x] Reports & Tax Insights (`/reports`) with Section 80C/80D Summaries and Native PDF Export
-- [x] Freemium Pricing & Upgrade Architecture (`/pricing`) with Sandbox Payment Gateway
-- [x] Settings & Supabase Status (`/settings`)
-- [x] Auth Pages (`/auth/login`, `/auth/register`) with Instant Demo Access
+- [x] Freemium Pricing & Upgrade Architecture (`/pricing`) with honest payment gateway status (no fake confirmations)
+- [x] Settings & Supabase Status (`/settings`) with Workspace Reset
+- [x] Auth Pages (`/auth/login`, `/auth/register`) with Supabase Auth + Local Storage access
 - [x] Landing Page (`/`) with Live Feature Showcase
 - [x] Deployment Guide & README (`DEPLOYMENT_GUIDE.md`, `README.md`, `.env.example`)
-- [ ] Production Build Verification (`npm run build`)
+- [x] Production Build Verification (`npm run build`)

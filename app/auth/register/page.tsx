@@ -65,21 +65,21 @@ export default function RegisterPage() {
             <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 to-blue-500 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-indigo-500/30">
               A
             </div>
-            <span className="font-extrabold text-xl tracking-tight text-zinc-900 dark:text-white">
+            <span className="font-extrabold text-xl tracking-tight text-slate-900 dark:text-white">
               AURELIA
             </span>
           </Link>
-          <h2 className="text-xl font-bold text-zinc-900 dark:text-white">
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
             Create Your Wealth Vault
           </h2>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="text-xs text-slate-600 dark:text-slate-300">
             Join the new standard of personal finance management in India.
           </p>
         </div>
 
-        <GlassCard className="!p-8 space-y-5 border border-white/20 dark:border-white/10 shadow-2xl">
+        <GlassCard className="!p-8 space-y-5 border border-slate-200 dark:border-white/10 shadow-2xl">
           {errorMsg && (
-            <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-xs">
+            <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-700 dark:text-red-400 text-xs">
               {errorMsg}
             </div>
           )}
@@ -89,7 +89,7 @@ export default function RegisterPage() {
               label="Full Legal Name"
               type="text"
               required
-              placeholder="e.g. Sarthak Sharma"
+              placeholder="e.g. Aarav Mehta"
               icon={<User className="w-4 h-4" />}
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
@@ -99,7 +99,7 @@ export default function RegisterPage() {
               label="Email Address"
               type="email"
               required
-              placeholder="sarthak@example.com"
+              placeholder="name@example.com"
               icon={<Mail className="w-4 h-4" />}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -126,7 +126,7 @@ export default function RegisterPage() {
             </GlassButton>
           </form>
 
-          <div className="text-center text-xs text-zinc-500 dark:text-zinc-400 pt-2">
+          <div className="text-center text-xs text-slate-600 dark:text-slate-300 pt-2">
             Already registered?{' '}
             <Link
               href="/auth/login"

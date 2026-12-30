@@ -24,7 +24,7 @@ export const StatCard: React.FC<StatCardProps> = ({
   subtitle,
   trend,
   icon,
-  iconBg = 'bg-blue-500/10 text-blue-500',
+  iconBg = 'bg-blue-100 text-blue-700 dark:bg-blue-500/10 dark:text-blue-400',
   badge,
   onClick,
 }) => {
@@ -35,7 +35,7 @@ export const StatCard: React.FC<StatCardProps> = ({
       className="flex flex-col justify-between cursor-default"
     >
       <div className="flex items-center justify-between gap-3 mb-3">
-        <span className="text-xs md:text-sm font-medium text-zinc-500 dark:text-zinc-400">
+        <span className="text-xs md:text-sm font-bold text-slate-700 dark:text-slate-200">
           {title}
         </span>
         <div className="flex items-center gap-2">
@@ -49,7 +49,7 @@ export const StatCard: React.FC<StatCardProps> = ({
       </div>
 
       <div>
-        <div className="text-2xl md:text-3xl font-semibold tracking-tight text-zinc-900 dark:text-white">
+        <div className="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
           {value}
         </div>
 
@@ -57,22 +57,22 @@ export const StatCard: React.FC<StatCardProps> = ({
           <div className="flex items-center gap-2 mt-2 text-xs">
             {trend && (
               <span
-                className={`inline-flex items-center gap-0.5 font-medium px-1.5 py-0.5 rounded-md ${
+                className={`inline-flex items-center gap-1 font-bold px-2 py-0.5 rounded-md ${
                   trend.isPositive
-                    ? 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10'
-                    : 'text-rose-600 dark:text-rose-400 bg-rose-500/10'
+                    ? 'text-emerald-800 dark:text-emerald-400 bg-emerald-100/90 dark:bg-emerald-500/10 border border-emerald-300 dark:border-emerald-500/20'
+                    : 'text-rose-800 dark:text-rose-400 bg-rose-100/90 dark:bg-rose-500/10 border border-rose-300 dark:border-rose-500/20'
                 }`}
               >
                 {trend.isPositive ? (
-                  <TrendingUp className="w-3 h-3" />
+                  <TrendingUp className="w-3 h-3 stroke-[2.5]" />
                 ) : (
-                  <TrendingDown className="w-3 h-3" />
+                  <TrendingDown className="w-3 h-3 stroke-[2.5]" />
                 )}
                 {trend.value}
               </span>
             )}
             {subtitle && (
-              <span className="text-zinc-500 dark:text-zinc-400 truncate">
+              <span className="text-slate-600 dark:text-slate-300 font-medium truncate">
                 {subtitle}
               </span>
             )}

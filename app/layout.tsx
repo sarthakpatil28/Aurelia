@@ -16,7 +16,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="antialiased min-h-screen bg-slate-50 dark:bg-[#08090d] text-zinc-900 dark:text-zinc-100">
+      <body className="antialiased min-h-screen bg-slate-50 dark:bg-[#08090d] text-slate-900 dark:text-zinc-100">
         <ThemeProvider>
           <FinanceProvider>
             {/* Ambient liquid glow mesh */}

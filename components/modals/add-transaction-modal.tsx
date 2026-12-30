@@ -62,14 +62,14 @@ export const AddTransactionModal: React.FC<AddTransactionModalProps> = ({
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* Type Selector Tabs */}
-        <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-zinc-100 dark:bg-zinc-900/80 border border-zinc-200/50 dark:border-white/5">
+        <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/5">
           <button
             type="button"
             onClick={() => setType('expense')}
             className={`py-2 text-xs font-semibold rounded-lg transition-all ${
               type === 'expense'
                 ? 'bg-rose-500 text-white shadow-md'
-                : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             Expense
@@ -80,7 +80,7 @@ export const AddTransactionModal: React.FC<AddTransactionModalProps> = ({
             className={`py-2 text-xs font-semibold rounded-lg transition-all ${
               type === 'income'
                 ? 'bg-emerald-500 text-white shadow-md'
-                : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             Income
@@ -111,7 +111,7 @@ export const AddTransactionModal: React.FC<AddTransactionModalProps> = ({
         {/* Account and Category */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
+            <label className="text-xs font-medium text-slate-700 dark:text-slate-300">
               Account
             </label>
             <select
@@ -120,7 +120,7 @@ export const AddTransactionModal: React.FC<AddTransactionModalProps> = ({
               className="glass-input w-full text-xs"
             >
               {accounts.map((acc) => (
-                <option key={acc.id} value={acc.id} className="dark:bg-zinc-900">
+                <option key={acc.id} value={acc.id} className="dark:bg-slate-900">
                   {acc.name} (₹{acc.balance.toLocaleString('en-IN')})
                 </option>
               ))}
@@ -128,7 +128,7 @@ export const AddTransactionModal: React.FC<AddTransactionModalProps> = ({
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
+            <label className="text-xs font-medium text-slate-700 dark:text-slate-300">
               Category
             </label>
             <select
@@ -137,7 +137,7 @@ export const AddTransactionModal: React.FC<AddTransactionModalProps> = ({
               className="glass-input w-full text-xs"
             >
               {filteredCategories.map((cat) => (
-                <option key={cat.id} value={cat.id} className="dark:bg-zinc-900">
+                <option key={cat.id} value={cat.id} className="dark:bg-slate-900">
                   {cat.name}
                 </option>
               ))}
@@ -156,7 +156,7 @@ export const AddTransactionModal: React.FC<AddTransactionModalProps> = ({
           />
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
+            <label className="text-xs font-medium text-slate-700 dark:text-slate-300">
               Payment Method
             </label>
             <select
@@ -164,12 +164,12 @@ export const AddTransactionModal: React.FC<AddTransactionModalProps> = ({
               onChange={(e) => setPaymentMethod(e.target.value as PaymentMethod)}
               className="glass-input w-full text-xs"
             >
-              <option value="upi" className="dark:bg-zinc-900">UPI / QR (GPay, PhonePe)</option>
-              <option value="credit_card" className="dark:bg-zinc-900">Credit Card</option>
-              <option value="debit_card" className="dark:bg-zinc-900">Debit Card</option>
-              <option value="bank_transfer" className="dark:bg-zinc-900">Netbanking / IMPS / NEFT</option>
-              <option value="cash" className="dark:bg-zinc-900">Cash</option>
-              <option value="other" className="dark:bg-zinc-900">Other</option>
+              <option value="upi" className="dark:bg-slate-900">UPI / QR (GPay, PhonePe)</option>
+              <option value="credit_card" className="dark:bg-slate-900">Credit Card</option>
+              <option value="debit_card" className="dark:bg-slate-900">Debit Card</option>
+              <option value="bank_transfer" className="dark:bg-slate-900">Netbanking / IMPS / NEFT</option>
+              <option value="cash" className="dark:bg-slate-900">Cash</option>
+              <option value="other" className="dark:bg-slate-900">Other</option>
             </select>
           </div>
         </div>

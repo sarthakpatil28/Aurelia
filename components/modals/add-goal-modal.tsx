@@ -103,7 +103,7 @@ export const AddGoalModal: React.FC<AddGoalModalProps> = ({ isOpen, onClose }) =
             onChange={(e) => setIsEmergencyFund(e.target.checked)}
             className="rounded border-zinc-300 text-indigo-600 focus:ring-indigo-500"
           />
-          <label htmlFor="emergency-flag" className="text-xs text-zinc-600 dark:text-zinc-400 cursor-pointer">
+          <label htmlFor="emergency-flag" className="text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
             Mark as primary Emergency Reserve (used for health score runway calculation)
           </label>
         </div>

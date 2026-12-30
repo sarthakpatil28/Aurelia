@@ -50,10 +50,10 @@ export default function LiabilitiesPage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
               Loans, EMIs & Liabilities
             </h1>
-            <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
               Reducing-balance loan amortization schedules, interest breakdown, and prepayment optimizer.
             </p>
           </div>
@@ -70,23 +70,23 @@ export default function LiabilitiesPage() {
 
         {/* Aggregate KPI Strip */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="p-4 rounded-2xl bg-zinc-100/60 dark:bg-white/5 border border-zinc-200/50 dark:border-white/5">
-            <span className="text-xs text-zinc-500 dark:text-zinc-400">Total Outstanding Liabilities</span>
+          <div className="p-4 rounded-2xl bg-slate-100/60 dark:bg-white/5 border border-slate-200 dark:border-white/5">
+            <span className="text-xs text-slate-600 dark:text-slate-300">Total Outstanding Liabilities</span>
             <div className="text-xl font-bold text-rose-600 dark:text-rose-400 mt-1">
               {formatINR(totalOutstanding)}
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-zinc-100/60 dark:bg-white/5 border border-zinc-200/50 dark:border-white/5">
-            <span className="text-xs text-zinc-500 dark:text-zinc-400">Monthly EMI Commitments</span>
-            <div className="text-xl font-bold text-zinc-900 dark:text-white mt-1">
+          <div className="p-4 rounded-2xl bg-slate-100/60 dark:bg-white/5 border border-slate-200 dark:border-white/5">
+            <span className="text-xs text-slate-600 dark:text-slate-300">Monthly EMI Commitments</span>
+            <div className="text-xl font-bold text-slate-900 dark:text-white mt-1">
               {formatINR(totalMonthlyEMI)}/mo
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-zinc-100/60 dark:bg-white/5 border border-zinc-200/50 dark:border-white/5">
-            <span className="text-xs text-zinc-500 dark:text-zinc-400">Active Facilities</span>
-            <div className="text-xl font-bold text-zinc-900 dark:text-white mt-1">
+          <div className="p-4 rounded-2xl bg-slate-100/60 dark:bg-white/5 border border-slate-200 dark:border-white/5">
+            <span className="text-xs text-slate-600 dark:text-slate-300">Active Facilities</span>
+            <div className="text-xl font-bold text-slate-900 dark:text-white mt-1">
               {liabilities.length} Accounts
             </div>
           </div>
@@ -94,7 +94,7 @@ export default function LiabilitiesPage() {
 
         {/* Active Loans Cards */}
         <div className="space-y-3">
-          <h3 className="text-sm font-bold text-zinc-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
+          <h3 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
             <CreditCard className="w-4 h-4 text-rose-500" /> Active Debt Facilities
           </h3>
 
@@ -104,43 +104,43 @@ export default function LiabilitiesPage() {
                 <div>
                   <div className="flex items-start justify-between">
                     <div>
-                      <span className="text-[10px] uppercase font-bold text-zinc-400">
+                      <span className="text-[10px] uppercase font-bold text-slate-600">
                         {loan.lender || 'Lender'} • {loan.type.replace('_', ' ').toUpperCase()}
                       </span>
-                      <h4 className="text-base font-bold text-zinc-900 dark:text-white mt-0.5">
+                      <h4 className="text-base font-bold text-slate-900 dark:text-white mt-0.5">
                         {loan.name}
                       </h4>
                       {loan.account_number_last4 && (
-                        <span className="text-xs text-zinc-500">
+                        <span className="text-xs text-slate-600">
                           Account •••• {loan.account_number_last4}
                         </span>
                       )}
                     </div>
                     <button
                       onClick={() => deleteLiability(loan.id)}
-                      className="opacity-0 group-hover:opacity-100 p-1.5 rounded-lg text-zinc-400 hover:text-red-500 transition-all"
+                      className="opacity-0 group-hover:opacity-100 p-1.5 rounded-lg text-slate-600 hover:text-red-500 transition-all"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
                   </div>
 
                   <div className="grid grid-cols-2 gap-2 mt-4 text-xs">
-                    <div className="p-2.5 rounded-xl bg-zinc-100/60 dark:bg-white/5">
-                      <span className="text-zinc-400">Current Outstanding</span>
+                    <div className="p-2.5 rounded-xl bg-slate-100/60 dark:bg-white/5">
+                      <span className="text-slate-600">Current Outstanding</span>
                       <div className="text-sm font-bold text-rose-600 dark:text-rose-400 mt-0.5">
                         {formatINR(loan.outstanding_amount)}
                       </div>
                     </div>
-                    <div className="p-2.5 rounded-xl bg-zinc-100/60 dark:bg-white/5">
-                      <span className="text-zinc-400">Monthly EMI</span>
-                      <div className="text-sm font-bold text-zinc-900 dark:text-white mt-0.5">
+                    <div className="p-2.5 rounded-xl bg-slate-100/60 dark:bg-white/5">
+                      <span className="text-slate-600">Monthly EMI</span>
+                      <div className="text-sm font-bold text-slate-900 dark:text-white mt-0.5">
                         {formatINR(loan.emi_amount)}/mo
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-zinc-200/50 dark:border-white/5 flex items-center justify-between text-[11px] text-zinc-400">
+                <div className="mt-4 pt-3 border-t border-slate-200 dark:border-white/5 flex items-center justify-between text-[11px] text-slate-600">
                   <span>Rate: {loan.interest_rate}% p.a.</span>
                   <span>{loan.remaining_months} months remaining</span>
                 </div>
@@ -152,7 +152,7 @@ export default function LiabilitiesPage() {
         {/* Loan Prepayment Optimizer */}
         {selectedLoan && simulation && (
           <GlassCard className="!p-6 bg-gradient-to-br from-indigo-500/[0.04] via-blue-500/[0.02] to-transparent border-indigo-500/20">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-6 border-b border-zinc-200/50 dark:border-white/10 gap-4">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-6 border-b border-slate-200 dark:border-white/10 gap-4">
               <div>
                 <div className="flex items-center gap-2">
                   <span className="p-2 rounded-xl bg-indigo-500/20 text-indigo-500">
@@ -162,7 +162,7 @@ export default function LiabilitiesPage() {
                     Prepayment Foreclosure Engine
                   </span>
                 </div>
-                <h3 className="text-xl font-bold text-zinc-900 dark:text-white mt-1">
+                <h3 className="text-xl font-bold text-slate-900 dark:text-white mt-1">
                   Simulate Prepayment on {selectedLoan.name}
                 </h3>
               </div>
@@ -174,7 +174,7 @@ export default function LiabilitiesPage() {
                 className="glass-input text-xs"
               >
                 {liabilities.map((l) => (
-                  <option key={l.id} value={l.id} className="dark:bg-zinc-900">
+                  <option key={l.id} value={l.id} className="dark:bg-slate-900">
                     {l.name}
                   </option>
                 ))}
@@ -185,7 +185,7 @@ export default function LiabilitiesPage() {
               {/* Prepayment Control */}
               <div className="space-y-4">
                 <div>
-                  <div className="flex justify-between text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">
+                  <div className="flex justify-between text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
                     <span>Extra Prepayment / Month</span>
                     <span className="text-indigo-600 dark:text-indigo-400">+{formatINR(extraPrepayment)}</span>
                   </div>
@@ -202,13 +202,13 @@ export default function LiabilitiesPage() {
 
                 <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 space-y-2 text-xs">
                   <div className="flex justify-between items-center">
-                    <span className="text-zinc-600 dark:text-zinc-400">Total Interest Saved:</span>
+                    <span className="text-slate-700 dark:text-slate-300">Total Interest Saved:</span>
                     <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">
                       {formatINR(simulation.prepaymentSavings.interestSaved)}
                     </span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-zinc-600 dark:text-zinc-400">Tenure Reduced:</span>
+                    <span className="text-slate-700 dark:text-slate-300">Tenure Reduced:</span>
                     <span className="text-sm font-bold text-emerald-600 dark:text-emerald-400">
                       {simulation.prepaymentSavings.monthsSaved} Months Earlier
                     </span>
@@ -218,12 +218,12 @@ export default function LiabilitiesPage() {
 
               {/* Amortization Schedule Table Preview */}
               <div className="lg:col-span-2 space-y-2">
-                <span className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">
                   Reducing Amortization Schedule (Sample Months)
                 </span>
-                <div className="max-h-56 overflow-y-auto rounded-xl border border-zinc-200/50 dark:border-white/10">
+                <div className="max-h-56 overflow-y-auto rounded-xl border border-slate-200 dark:border-white/10">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-zinc-100/60 dark:bg-zinc-900/60 text-zinc-400 text-[10px] uppercase">
+                    <thead className="bg-slate-100/60 dark:bg-slate-900/60 text-slate-600 text-[10px] uppercase">
                       <tr>
                         <th className="p-2.5">Month</th>
                         <th className="p-2.5">Principal Paid</th>
@@ -231,13 +231,13 @@ export default function LiabilitiesPage() {
                         <th className="p-2.5 text-right">Ending Balance</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-zinc-200/40 dark:divide-white/5">
+                    <tbody className="divide-y divide-slate-200 dark:divide-white/5">
                       {simulation.amortizationSchedule.slice(0, 8).map((row) => (
                         <tr key={row.month} className="hover:bg-white/5">
-                          <td className="p-2.5 text-zinc-500 font-medium">Month {row.month}</td>
+                          <td className="p-2.5 text-slate-600 font-medium">Month {row.month}</td>
                           <td className="p-2.5 font-semibold text-emerald-600 dark:text-emerald-400">{formatINR(row.principalPaid)}</td>
-                          <td className="p-2.5 text-zinc-600 dark:text-zinc-400">{formatINR(row.interestPaid)}</td>
-                          <td className="p-2.5 text-right font-bold text-zinc-900 dark:text-white">{formatINR(row.balance)}</td>
+                          <td className="p-2.5 text-slate-700 dark:text-slate-300">{formatINR(row.interestPaid)}</td>
+                          <td className="p-2.5 text-right font-bold text-slate-900 dark:text-white">{formatINR(row.balance)}</td>
                         </tr>
                       ))}
                     </tbody>

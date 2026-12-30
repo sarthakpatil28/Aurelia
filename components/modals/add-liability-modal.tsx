@@ -82,7 +82,7 @@ export const AddLiabilityModal: React.FC<AddLiabilityModalProps> = ({ isOpen, on
 
         <div className="grid grid-cols-2 gap-3">
           <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
+            <label className="text-xs font-medium text-slate-700 dark:text-slate-300">
               Loan Type
             </label>
             <select
@@ -90,12 +90,12 @@ export const AddLiabilityModal: React.FC<AddLiabilityModalProps> = ({ isOpen, on
               onChange={(e) => setType(e.target.value as LiabilityType)}
               className="glass-input w-full text-xs"
             >
-              <option value="home_loan" className="dark:bg-zinc-900">Home Loan</option>
-              <option value="vehicle_loan" className="dark:bg-zinc-900">Vehicle / Car Loan</option>
-              <option value="personal_loan" className="dark:bg-zinc-900">Personal Loan</option>
-              <option value="education_loan" className="dark:bg-zinc-900">Education Loan</option>
-              <option value="credit_card_outstanding" className="dark:bg-zinc-900">Credit Card Debt</option>
-              <option value="other" className="dark:bg-zinc-900">Other Liability</option>
+              <option value="home_loan" className="dark:bg-slate-900">Home Loan</option>
+              <option value="vehicle_loan" className="dark:bg-slate-900">Vehicle / Car Loan</option>
+              <option value="personal_loan" className="dark:bg-slate-900">Personal Loan</option>
+              <option value="education_loan" className="dark:bg-slate-900">Education Loan</option>
+              <option value="credit_card_outstanding" className="dark:bg-slate-900">Credit Card Debt</option>
+              <option value="other" className="dark:bg-slate-900">Other Liability</option>
             </select>
           </div>
 
@@ -147,7 +147,7 @@ export const AddLiabilityModal: React.FC<AddLiabilityModalProps> = ({ isOpen, on
 
         {principal && tenureMonths && (
           <div className="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-xs flex justify-between items-center">
-            <span className="text-zinc-600 dark:text-zinc-400">Calculated Monthly EMI:</span>
+            <span className="text-slate-700 dark:text-slate-300">Calculated Monthly EMI:</span>
             <span className="font-bold text-indigo-600 dark:text-indigo-400 text-sm">
               ₹{computedEMI().toLocaleString('en-IN')}/mo
             </span>

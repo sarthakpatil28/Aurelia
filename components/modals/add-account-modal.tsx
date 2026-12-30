@@ -64,7 +64,7 @@ export const AddAccountModal: React.FC<AddAccountModalProps> = ({ isOpen, onClos
 
         <div className="grid grid-cols-2 gap-3">
           <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
+            <label className="text-xs font-medium text-slate-700 dark:text-slate-300">
               Account Type
             </label>
             <select
@@ -72,10 +72,10 @@ export const AddAccountModal: React.FC<AddAccountModalProps> = ({ isOpen, onClos
               onChange={(e) => setType(e.target.value as AccountType)}
               className="glass-input w-full text-xs"
             >
-              <option value="bank" className="dark:bg-zinc-900">Savings / Current Bank</option>
-              <option value="credit_card" className="dark:bg-zinc-900">Credit Card</option>
-              <option value="investment" className="dark:bg-zinc-900">Demat / Trading Account</option>
-              <option value="wallet" className="dark:bg-zinc-900">Cash / Digital Wallet</option>
+              <option value="bank" className="dark:bg-slate-900">Savings / Current Bank</option>
+              <option value="credit_card" className="dark:bg-slate-900">Credit Card</option>
+              <option value="investment" className="dark:bg-slate-900">Demat / Trading Account</option>
+              <option value="wallet" className="dark:bg-slate-900">Cash / Digital Wallet</option>
             </select>
           </div>
 

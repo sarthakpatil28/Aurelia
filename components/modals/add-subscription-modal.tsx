@@ -67,7 +67,7 @@ export const AddSubscriptionModal: React.FC<AddSubscriptionModalProps> = ({ isOp
           />
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
+            <label className="text-xs font-medium text-slate-700 dark:text-slate-300">
               Billing Frequency
             </label>
             <select
@@ -75,8 +75,8 @@ export const AddSubscriptionModal: React.FC<AddSubscriptionModalProps> = ({ isOp
               onChange={(e) => setFrequency(e.target.value as 'monthly' | 'yearly')}
               className="glass-input w-full text-xs"
             >
-              <option value="monthly" className="dark:bg-zinc-900">Monthly</option>
-              <option value="yearly" className="dark:bg-zinc-900">Yearly / Annual</option>
+              <option value="monthly" className="dark:bg-slate-900">Monthly</option>
+              <option value="yearly" className="dark:bg-slate-900">Yearly / Annual</option>
             </select>
           </div>
         </div>
@@ -91,7 +91,7 @@ export const AddSubscriptionModal: React.FC<AddSubscriptionModalProps> = ({ isOp
           />
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
+            <label className="text-xs font-medium text-slate-700 dark:text-slate-300">
               Payment Account / Card
             </label>
             <select
@@ -100,7 +100,7 @@ export const AddSubscriptionModal: React.FC<AddSubscriptionModalProps> = ({ isOp
               className="glass-input w-full text-xs"
             >
               {accounts.map((acc) => (
-                <option key={acc.id} value={acc.id} className="dark:bg-zinc-900">
+                <option key={acc.id} value={acc.id} className="dark:bg-slate-900">
                   {acc.name}
                 </option>
               ))}

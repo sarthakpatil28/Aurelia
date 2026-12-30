@@ -38,22 +38,22 @@ export default function PricingPage() {
             <span>Commercial-Grade Financial Intelligence</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
             Transparent, Fair Pricing for India
           </h1>
-          <p className="text-sm sm:text-base text-zinc-500 dark:text-zinc-400 max-w-xl mx-auto">
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-xl mx-auto">
             Start free with full manual tracking and banking imports. Upgrade to Premium for unconstrained AI intelligence and predictive wealth simulations.
           </p>
 
           {/* Billing Cycle Toggle */}
           <div className="pt-4 flex items-center justify-center">
-            <div className="p-1.5 rounded-2xl bg-zinc-200/60 dark:bg-zinc-900 border border-zinc-200/50 dark:border-white/5 inline-flex items-center gap-2">
+            <div className="p-1.5 rounded-2xl bg-zinc-200/60 dark:bg-slate-900 border border-slate-200 dark:border-white/5 inline-flex items-center gap-2">
               <button
                 onClick={() => setBillingCycle('monthly')}
                 className={`px-4 py-2 text-xs font-semibold rounded-xl transition-all ${
                   billingCycle === 'monthly'
-                    ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm'
-                    : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-white'
+                    ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 Monthly Billing
@@ -63,7 +63,7 @@ export default function PricingPage() {
                 className={`px-4 py-2 text-xs font-semibold rounded-xl transition-all relative ${
                   billingCycle === 'yearly'
                     ? 'bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow-md'
-                    : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-white'
+                    : 'text-slate-600 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 Annual Billing (Save 37%)
@@ -78,32 +78,32 @@ export default function PricingPage() {
         {/* Pricing Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
           {/* Free Tier Card */}
-          <GlassCard className="flex flex-col justify-between !p-8 border-zinc-200/60 dark:border-white/10">
+          <GlassCard className="flex flex-col justify-between !p-8 border-slate-200/60 dark:border-white/10">
             <div>
               <div className="flex justify-between items-center mb-4">
-                <span className="text-xs uppercase font-bold tracking-wider text-zinc-400">
+                <span className="text-xs uppercase font-bold tracking-wider text-slate-600">
                   Essential Plan
                 </span>
                 {!isPremium && (
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
                     Current Active Tier
                   </span>
                 )}
               </div>
 
-              <h3 className="text-2xl font-bold text-zinc-900 dark:text-white">
+              <h3 className="text-2xl font-bold text-slate-900 dark:text-white">
                 Aurelia Free
               </h3>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
+              <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">
                 Full core financial hygiene, offline sync, and bank statement processing.
               </p>
 
               <div className="my-6">
-                <span className="text-4xl font-extrabold text-zinc-900 dark:text-white">₹0</span>
-                <span className="text-xs text-zinc-400 ml-1.5">Free forever</span>
+                <span className="text-4xl font-extrabold text-slate-900 dark:text-white">₹0</span>
+                <span className="text-xs text-slate-600 ml-1.5">Free forever</span>
               </div>
 
-              <div className="space-y-3 text-xs text-zinc-600 dark:text-zinc-300">
+              <div className="space-y-3 text-xs text-slate-700 dark:text-slate-200">
                 <div className="flex items-center gap-2.5">
                   <Check className="w-4 h-4 text-emerald-500 shrink-0" />
                   <span>Unlimited Accounts & Wallets</span>
@@ -120,18 +120,18 @@ export default function PricingPage() {
                   <Check className="w-4 h-4 text-emerald-500 shrink-0" />
                   <span>Emergency Fund & Milestone Goals</span>
                 </div>
-                <div className="flex items-center gap-2.5 text-zinc-400">
-                  <X className="w-4 h-4 text-zinc-400 shrink-0" />
+                <div className="flex items-center gap-2.5 text-slate-600">
+                  <X className="w-4 h-4 text-slate-600 shrink-0" />
                   <span>AI Financial Advisor (Gemini Intelligence)</span>
                 </div>
-                <div className="flex items-center gap-2.5 text-zinc-400">
-                  <X className="w-4 h-4 text-zinc-400 shrink-0" />
+                <div className="flex items-center gap-2.5 text-slate-600">
+                  <X className="w-4 h-4 text-slate-600 shrink-0" />
                   <span>Spending Leak Automated Forensics</span>
                 </div>
               </div>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-zinc-200/50 dark:border-white/5">
+            <div className="mt-8 pt-6 border-t border-slate-200 dark:border-white/5">
               {isPremium ? (
                 <GlassButton
                   variant="secondary"
@@ -166,28 +166,28 @@ export default function PricingPage() {
                 )}
               </div>
 
-              <h3 className="text-2xl font-bold text-zinc-900 dark:text-white">
+              <h3 className="text-2xl font-bold text-slate-900 dark:text-white">
                 Aurelia Premium
               </h3>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
+              <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">
                 Autonomous AI advisor, tax optimization engine, and debt payoff simulators.
               </p>
 
               <div className="my-6">
-                <span className="text-4xl font-extrabold text-zinc-900 dark:text-white">
+                <span className="text-4xl font-extrabold text-slate-900 dark:text-white">
                   {formatINR(billingCycle === 'yearly' ? yearlyPrice : monthlyPrice)}
                 </span>
-                <span className="text-xs text-zinc-400 ml-1.5">
+                <span className="text-xs text-slate-600 ml-1.5">
                   /{billingCycle === 'yearly' ? 'year' : 'month'}
                 </span>
               </div>
 
-              <div className="space-y-3 text-xs text-zinc-600 dark:text-zinc-300">
-                <div className="flex items-center gap-2.5 font-semibold text-zinc-900 dark:text-white">
+              <div className="space-y-3 text-xs text-slate-700 dark:text-slate-200">
+                <div className="flex items-center gap-2.5 font-semibold text-slate-900 dark:text-white">
                   <Sparkles className="w-4 h-4 text-indigo-500 shrink-0" />
                   <span>Unlimited Google Gemini AI Advisor</span>
                 </div>
-                <div className="flex items-center gap-2.5 font-semibold text-zinc-900 dark:text-white">
+                <div className="flex items-center gap-2.5 font-semibold text-slate-900 dark:text-white">
                   <Zap className="w-4 h-4 text-amber-500 shrink-0" />
                   <span>Automatic Spending Leak Detection</span>
                 </div>
@@ -210,7 +210,7 @@ export default function PricingPage() {
               </div>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-zinc-200/50 dark:border-white/5">
+            <div className="mt-8 pt-6 border-t border-slate-200 dark:border-white/5">
               {isPremium ? (
                 <GlassButton variant="secondary" className="w-full text-emerald-600 dark:text-emerald-400">
                   <Check className="w-4 h-4" /> Active Pro Member
@@ -231,21 +231,21 @@ export default function PricingPage() {
 
         {/* FAQ Section */}
         <div className="pt-8 space-y-4">
-          <h3 className="text-lg font-bold text-zinc-900 dark:text-white text-center">
+          <h3 className="text-lg font-bold text-slate-900 dark:text-white text-center">
             Frequently Asked Questions
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             <GlassCard className="p-4 space-y-1">
-              <h4 className="font-bold text-zinc-900 dark:text-white">What payment methods are supported?</h4>
-              <p className="text-zinc-500 dark:text-zinc-400">
+              <h4 className="font-bold text-slate-900 dark:text-white">What payment methods are supported?</h4>
+              <p className="text-slate-600 dark:text-slate-300">
                 We accept all major Indian payment rails including UPI (GPay, PhonePe, Paytm), RuPay, Visa, Mastercard, and Netbanking.
               </p>
             </GlassCard>
 
             <GlassCard className="p-4 space-y-1">
-              <h4 className="font-bold text-zinc-900 dark:text-white">Can I cancel anytime?</h4>
-              <p className="text-zinc-500 dark:text-zinc-400">
+              <h4 className="font-bold text-slate-900 dark:text-white">Can I cancel anytime?</h4>
+              <p className="text-slate-600 dark:text-slate-300">
                 Yes. There is zero lock-in. When canceled, you retain full access to your data under the free tier without losing records.
               </p>
             </GlassCard>

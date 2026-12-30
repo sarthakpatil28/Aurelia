@@ -67,16 +67,21 @@ export default function SpendingAnalyticsPage() {
     .sort((a, b) => b[1] - a[1])
     .slice(0, 5);
 
-  // Daily spend mock rhythm for current month
-  const dailySpendData = [
-    { day: '01', spend: 2400 },
-    { day: '02', spend: 1420 },
-    { day: '03', spend: 860 },
-    { day: '04', spend: 3200 },
-    { day: '05', spend: 43800 }, // SIP + EMI day
-    { day: '06', spend: 6409 },
-    { day: '07', spend: 1200 },
-  ];
+  // Daily spend computed from real expense transactions
+  const dailySpendData = React.useMemo(() => {
+    const byDay: Record<string, number> = {};
+    expenseTxns.forEach((tx) => {
+      const dayLabel = tx.date.slice(5); // MM-DD
+      byDay[dayLabel] = (byDay[dayLabel] || 0) + tx.amount;
+    });
+    return Object.entries(byDay)
+      .sort(([a], [b]) => a.localeCompare(b))
+      .slice(-14)
+      .map(([day, spend]) => ({ day, spend }));
+  }, [expenseTxns]);
+
+  const activeDaysCount = dailySpendData.length || 1;
+  const currentMonthLabel = new Date().toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
 
   return (
     <DashboardShell>
@@ -84,10 +89,10 @@ export default function SpendingAnalyticsPage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
-              Spending Analytics & Leaks
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              Spending Analytics &amp; Leaks
             </h1>
-            <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
               Deep forensic breakdown of your lifestyle, discretionary vs essential expenses.
             </p>
           </div>
@@ -102,68 +107,86 @@ export default function SpendingAnalyticsPage() {
         {/* Leak Detection Spotlight Panel */}
         <div className="space-y-3">
           <div className="flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 text-amber-500" />
-            <h3 className="text-sm font-bold text-zinc-900 dark:text-white uppercase tracking-wider">
-              Detected Spending Leaks & Micro-Drains
+            <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+            <h3 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">
+              Detected Spending Leaks &amp; Micro-Drains
             </h3>
           </div>
 
+          {spendingLeaks.length === 0 ? (
+            <GlassCard className="!p-5 text-center">
+              <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                No spending leaks detected yet.
+              </p>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+                As you log transactions, AURELIA will automatically scan for micro-UPI drains, subscription bloat, and category spikes.
+              </p>
+            </GlassCard>
+          ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {spendingLeaks.map((leak) => (
-              <GlassCard key={leak.id} className="flex flex-col justify-between border-amber-500/20 bg-amber-500/[0.03]">
+              <GlassCard key={leak.id} className="flex flex-col justify-between border-amber-300 dark:border-amber-500/20 bg-amber-50/70 dark:bg-amber-500/[0.03]">
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] uppercase font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">
+                    <span className="text-[10px] uppercase font-bold text-amber-800 dark:text-amber-400 bg-amber-100 dark:bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-300 dark:border-amber-500/20">
                       {leak.category}
                     </span>
-                    <span className="text-xs font-extrabold text-rose-600 dark:text-rose-400">
+                    <span className="text-xs font-extrabold text-rose-700 dark:text-rose-400">
                       ~{formatINR(leak.monthly_impact)}/mo
                     </span>
                   </div>
 
-                  <h4 className="text-sm font-bold text-zinc-900 dark:text-white mt-2">
+                  <h4 className="text-sm font-bold text-slate-900 dark:text-white mt-2">
                     {leak.title}
                   </h4>
-                  <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-1 leading-relaxed">
+                  <p className="text-xs text-slate-700 dark:text-slate-300 mt-1 leading-relaxed">
                     {leak.description}
                   </p>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-zinc-200/50 dark:border-white/5 text-[11px] text-zinc-700 dark:text-zinc-300">
-                  <span className="font-semibold text-emerald-600 dark:text-emerald-400">Fix: </span>
+                <div className="mt-4 pt-3 border-t border-slate-200 dark:border-white/10 text-[11px] text-slate-700 dark:text-slate-300">
+                  <span className="font-semibold text-emerald-700 dark:text-emerald-400">Fix: </span>
                   {leak.recommendation}
                 </div>
               </GlassCard>
             ))}
           </div>
+          )}
         </div>
 
         {/* Daily Spending Velocity Chart */}
         <GlassCard className="!p-6">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-sm font-bold text-zinc-900 dark:text-white">
-                Daily Outflow Rhythm (November 2026)
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                Daily Outflow Rhythm ({currentMonthLabel})
               </h3>
-              <p className="text-xs text-zinc-400 mt-0.5">
-                Notice spikes around the 5th due to scheduled SIPs and vehicle EMIs.
+              <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+                Daily expense velocity across your recorded transactions.
               </p>
             </div>
-            <span className="text-xs font-semibold text-zinc-500">
-              Avg Daily: {formatINR(totalExpense / 7)}
+            <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+              Avg Active Day: {formatINR(totalExpense / activeDaysCount)}
             </span>
           </div>
 
+          {dailySpendData.length === 0 ? (
+            <div className="h-56 w-full flex flex-col items-center justify-center border border-dashed border-slate-300 dark:border-white/10 rounded-2xl text-center p-6">
+              <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">No expense data to chart</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Log your expenses to see your daily spending rhythm.</p>
+            </div>
+          ) : (
           <div className="h-56 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={dailySpendData}>
-                <XAxis dataKey="day" stroke="#94a3b8" fontSize={11} tickLine={false} />
-                <YAxis stroke="#94a3b8" fontSize={11} tickLine={false} tickFormatter={(v) => `₹${v / 1000}k`} />
+                <XAxis dataKey="day" stroke="#64748b" fontSize={11} tickLine={false} />
+                <YAxis stroke="#64748b" fontSize={11} tickLine={false} tickFormatter={(v) => `₹${v / 1000}k`} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                    backgroundColor: 'rgba(15, 23, 42, 0.92)',
                     borderRadius: '12px',
                     fontSize: '12px',
+                    color: '#fff',
                   }}
                   formatter={(v: any) => formatINR(Number(v))}
                 />
@@ -171,6 +194,7 @@ export default function SpendingAnalyticsPage() {
               </BarChart>
             </ResponsiveContainer>
           </div>
+          )}
         </GlassCard>
 
         {/* Category Breakdown & Top Merchants */}
@@ -179,62 +203,70 @@ export default function SpendingAnalyticsPage() {
           <GlassCard className="lg:col-span-2 !p-6 space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-sm font-bold text-zinc-900 dark:text-white">
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                   Category Distribution
                 </h3>
-                <p className="text-xs text-zinc-400">Where every rupee went this month</p>
+                <p className="text-xs text-slate-600 dark:text-slate-300">Where every rupee went</p>
               </div>
-              <span className="text-xs font-bold text-zinc-900 dark:text-white">
+              <span className="text-xs font-bold text-slate-900 dark:text-white">
                 Total: {formatINR(totalExpense)}
               </span>
             </div>
 
-            <div className="space-y-4 divide-y divide-zinc-200/40 dark:divide-white/5">
+            {sortedCategories.length === 0 ? (
+              <p className="text-xs text-slate-500 dark:text-slate-400 py-6 text-center">No categorized expenses recorded yet.</p>
+            ) : (
+            <div className="space-y-4 divide-y divide-slate-200 dark:divide-white/10">
               {sortedCategories.map((cat) => (
                 <div key={cat.id} className="pt-3 first:pt-0 space-y-1.5">
                   <div className="flex items-center justify-between text-xs">
                     <div className="flex items-center gap-2">
                       <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: cat.color }} />
-                      <span className="font-semibold text-zinc-800 dark:text-zinc-200">{cat.name}</span>
-                      <span className="text-zinc-400 text-[10px]">({cat.count} txns)</span>
+                      <span className="font-semibold text-slate-900 dark:text-slate-200">{cat.name}</span>
+                      <span className="text-slate-600 dark:text-slate-400 text-[10px]">({cat.count} txns)</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="text-zinc-400 text-[11px]">{cat.percentage.toFixed(1)}%</span>
-                      <span className="font-bold text-zinc-900 dark:text-white">{formatINR(cat.total)}</span>
+                      <span className="text-slate-600 dark:text-slate-400 text-[11px]">{cat.percentage.toFixed(1)}%</span>
+                      <span className="font-bold text-slate-900 dark:text-white">{formatINR(cat.total)}</span>
                     </div>
                   </div>
                   <ProgressBar value={cat.percentage} color="bg-indigo-500" height="h-1.5" />
                 </div>
               ))}
             </div>
+            )}
           </GlassCard>
 
           {/* Top Vendors & Merchants */}
           <GlassCard className="!p-6 space-y-4">
             <div>
-              <h3 className="text-sm font-bold text-zinc-900 dark:text-white">
-                Top Payees & Merchants
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                Top Payees &amp; Merchants
               </h3>
-              <p className="text-xs text-zinc-400">Most frequent payment recipients</p>
+              <p className="text-xs text-slate-600 dark:text-slate-300">Most frequent payment recipients</p>
             </div>
 
+            {topMerchants.length === 0 ? (
+              <p className="text-xs text-slate-500 dark:text-slate-400 py-6 text-center">No merchant data yet.</p>
+            ) : (
             <div className="space-y-3">
               {topMerchants.map(([name, amount], index) => (
-                <div key={name} className="p-3 rounded-xl bg-zinc-100/50 dark:bg-white/5 text-xs flex items-center justify-between">
+                <div key={name} className="p-3 rounded-xl bg-slate-100 dark:bg-white/5 text-xs flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <span className="w-5 h-5 rounded-full bg-indigo-500/10 text-indigo-500 font-bold text-[10px] flex items-center justify-center">
+                    <span className="w-5 h-5 rounded-full bg-indigo-100 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 font-bold text-[10px] flex items-center justify-center">
                       {index + 1}
                     </span>
-                    <span className="font-semibold text-zinc-800 dark:text-zinc-200 truncate max-w-[130px]">
+                    <span className="font-semibold text-slate-900 dark:text-slate-200 truncate max-w-[130px]">
                       {name}
                     </span>
                   </div>
-                  <span className="font-bold text-zinc-900 dark:text-white">
+                  <span className="font-bold text-slate-900 dark:text-white">
                     {formatINR(amount)}
                   </span>
                 </div>
               ))}
             </div>
+            )}
           </GlassCard>
         </div>
       </div>

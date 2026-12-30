@@ -55,14 +55,14 @@ export default function ReportsPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 print:hidden">
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
+              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
                 Reports & Tax Statements
               </h1>
               <span className="text-xs px-2 py-0.5 rounded-full font-semibold bg-indigo-500/10 text-indigo-500 border border-indigo-500/20">
                 {fyString}
               </span>
             </div>
-            <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
               Indian Financial Year audit reports, Section 80C/80D summaries, and downloadable statements.
             </p>
           </div>
@@ -89,21 +89,21 @@ export default function ReportsPage() {
 
         {/* Printable Executive Statement Header */}
         <GlassCard className="!p-6 md:!p-8 space-y-6">
-          <div className="flex items-start justify-between pb-6 border-b border-zinc-200/50 dark:border-white/10">
+          <div className="flex items-start justify-between pb-6 border-b border-slate-200 dark:border-white/10">
             <div>
-              <div className="text-xl font-extrabold text-zinc-900 dark:text-white">
+              <div className="text-xl font-extrabold text-slate-900 dark:text-white">
                 AURELIA FINANCIAL AUDIT STATEMENT
               </div>
-              <div className="text-xs text-zinc-500 mt-0.5">
+              <div className="text-xs text-slate-600 mt-0.5">
                 Prepared for: <b>{userProfile.full_name}</b> • Tax Period: <b>{fyString} (India)</b>
               </div>
-              <div className="text-[11px] text-zinc-400 mt-1">
+              <div className="text-[11px] text-slate-600 mt-1">
                 Generated: {new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
               </div>
             </div>
 
             <div className="text-right">
-              <span className="text-xs text-zinc-400">Financial Health Rating</span>
+              <span className="text-xs text-slate-600">Financial Health Rating</span>
               <div className="text-xl font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">
                 {financialHealth.rating} ({financialHealth.total}/100)
               </div>
@@ -112,29 +112,29 @@ export default function ReportsPage() {
 
           {/* Core Balance Sheet Numbers */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="p-4 rounded-xl bg-zinc-100/50 dark:bg-white/5 border border-zinc-200/40 dark:border-white/5">
-              <span className="text-xs text-zinc-400">Total Liquid Reserves</span>
-              <div className="text-lg font-bold text-zinc-900 dark:text-white mt-1">
+            <div className="p-4 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/5">
+              <span className="text-xs text-slate-600">Total Liquid Reserves</span>
+              <div className="text-lg font-bold text-slate-900 dark:text-white mt-1">
                 {formatINR(netWorthSummary.liquidCash)}
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-zinc-100/50 dark:bg-white/5 border border-zinc-200/40 dark:border-white/5">
-              <span className="text-xs text-zinc-400">Total Invested Assets</span>
+            <div className="p-4 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/5">
+              <span className="text-xs text-slate-600">Total Invested Assets</span>
               <div className="text-lg font-bold text-indigo-600 dark:text-indigo-400 mt-1">
                 {formatINR(netWorthSummary.investmentTotal)}
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-zinc-100/50 dark:bg-white/5 border border-zinc-200/40 dark:border-white/5">
-              <span className="text-xs text-zinc-400">Total Debt & Loans</span>
+            <div className="p-4 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/5">
+              <span className="text-xs text-slate-600">Total Debt & Loans</span>
               <div className="text-lg font-bold text-rose-600 dark:text-rose-400 mt-1">
                 {formatINR(netWorthSummary.totalLiabilities)}
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-zinc-100/50 dark:bg-white/5 border border-zinc-200/40 dark:border-white/5">
-              <span className="text-xs text-zinc-400">Net Worth</span>
+            <div className="p-4 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/5">
+              <span className="text-xs text-slate-600">Net Worth</span>
               <div className="text-lg font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">
                 {formatINR(netWorthSummary.netWorth)}
               </div>
@@ -142,28 +142,28 @@ export default function ReportsPage() {
           </div>
 
           {/* Section 80C & Tax Deduction Summary */}
-          <div className="pt-4 border-t border-zinc-200/50 dark:border-white/10 space-y-3">
-            <h3 className="text-sm font-bold text-zinc-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
+          <div className="pt-4 border-t border-slate-200 dark:border-white/10 space-y-3">
+            <h3 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
               <Shield className="w-4 h-4 text-indigo-500" /> Income Tax Deduction Status (Old Tax Regime)
             </h3>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
               {/* 80C */}
-              <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-white/5 border border-zinc-200/50 dark:border-white/5 space-y-2">
+              <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-white/5 border border-slate-200 dark:border-white/5 space-y-2">
                 <div className="flex justify-between items-center">
-                  <span className="font-bold text-zinc-900 dark:text-white">Section 80C (Limit: ₹1,50,000)</span>
+                  <span className="font-bold text-slate-900 dark:text-white">Section 80C (Limit: ₹1,50,000)</span>
                   <span className="font-semibold text-emerald-600 dark:text-emerald-400">
                     {total80C >= 150000 ? 'Fully Utilized ✓' : `${formatINR(total80C)} Used`}
                   </span>
                 </div>
-                <div className="space-y-1 text-zinc-500">
+                <div className="space-y-1 text-slate-600">
                   <div className="flex justify-between">
                     <span>Public Provident Fund (PPF):</span>
-                    <span className="font-medium text-zinc-800 dark:text-zinc-200">{formatINR(ppfHolding)}</span>
+                    <span className="font-medium text-slate-900 dark:text-slate-100">{formatINR(ppfHolding)}</span>
                   </div>
                   <div className="flex justify-between">
                     <span>Employee Provident Fund (EPF):</span>
-                    <span className="font-medium text-zinc-800 dark:text-zinc-200">{formatINR(epfHolding)}</span>
+                    <span className="font-medium text-slate-900 dark:text-slate-100">{formatINR(epfHolding)}</span>
                   </div>
                 </div>
                 {remaining80C > 0 && (
@@ -174,17 +174,17 @@ export default function ReportsPage() {
               </div>
 
               {/* NPS 80CCD */}
-              <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-white/5 border border-zinc-200/50 dark:border-white/5 space-y-2">
+              <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-white/5 border border-slate-200 dark:border-white/5 space-y-2">
                 <div className="flex justify-between items-center">
-                  <span className="font-bold text-zinc-900 dark:text-white">Section 80CCD(1B) — NPS Exclusive</span>
+                  <span className="font-bold text-slate-900 dark:text-white">Section 80CCD(1B) — NPS Exclusive</span>
                   <span className="font-semibold text-indigo-600 dark:text-indigo-400">
                     Limit: ₹50,000
                   </span>
                 </div>
-                <div className="space-y-1 text-zinc-500">
+                <div className="space-y-1 text-slate-600">
                   <div className="flex justify-between">
                     <span>NPS Tier-1 Allocation:</span>
-                    <span className="font-medium text-zinc-800 dark:text-zinc-200">{formatINR(totalNPS)}</span>
+                    <span className="font-medium text-slate-900 dark:text-slate-100">{formatINR(totalNPS)}</span>
                   </div>
                   <div className="flex justify-between">
                     <span>Additional Tax Savings:</span>
@@ -196,7 +196,7 @@ export default function ReportsPage() {
           </div>
 
           {/* Statement Disclaimer */}
-          <div className="pt-4 border-t border-zinc-200/50 dark:border-white/10 text-[10px] text-zinc-400 leading-relaxed">
+          <div className="pt-4 border-t border-slate-200 dark:border-white/10 text-[10px] text-slate-600 leading-relaxed">
             * This statement is generated autonomously by Aurelia based on user-entered records, verified bank statement CSV imports, and statutory Indian financial regulations. It is intended for personal wealth planning and audit tracking.
           </div>
         </GlassCard>

@@ -53,7 +53,7 @@ export default function LoginPage() {
     router.push('/dashboard');
   };
 
-  const handleDemoLogin = () => {
+  const handleLocalAccess = () => {
     router.push('/dashboard');
   };
 
@@ -66,22 +66,22 @@ export default function LoginPage() {
             <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 to-blue-500 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-indigo-500/30">
               A
             </div>
-            <span className="font-extrabold text-xl tracking-tight text-zinc-900 dark:text-white">
+            <span className="font-extrabold text-xl tracking-tight text-slate-900 dark:text-white">
               AURELIA
             </span>
           </Link>
-          <h2 className="text-xl font-bold text-zinc-900 dark:text-white">
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
             Access Your Financial Vault
           </h2>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">
-            Apple Liquid Glass security for your wealth and banking records.
+          <p className="text-xs text-slate-600 dark:text-slate-300">
+            Secure personal finance management for your wealth and banking records.
           </p>
         </div>
 
         {/* Card */}
-        <GlassCard className="!p-8 space-y-5 border border-white/20 dark:border-white/10 shadow-2xl">
+        <GlassCard className="!p-8 space-y-5 border border-slate-200 dark:border-white/10 shadow-2xl">
           {errorMsg && (
-            <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-xs">
+            <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-700 dark:text-red-400 text-xs">
               {errorMsg}
             </div>
           )}
@@ -91,7 +91,7 @@ export default function LoginPage() {
               label="Email Address"
               type="email"
               required
-              placeholder="sarthak@example.com"
+              placeholder="name@example.com"
               icon={<Mail className="w-4 h-4" />}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -119,25 +119,24 @@ export default function LoginPage() {
           </form>
 
           <div className="relative flex items-center justify-center py-2">
-            <div className="border-t border-zinc-200 dark:border-zinc-800 w-full" />
-            <span className="bg-white/80 dark:bg-zinc-900 px-3 text-[11px] text-zinc-400 uppercase font-semibold absolute">
+            <div className="border-t border-slate-200 dark:border-slate-800 w-full" />
+            <span className="bg-white dark:bg-slate-900 px-3 text-[11px] text-slate-500 uppercase font-semibold absolute">
               or
             </span>
           </div>
 
-          {/* Quick Demo Access */}
           <GlassButton
             type="button"
             variant="secondary"
-            onClick={handleDemoLogin}
-            className="w-full text-indigo-600 dark:text-indigo-400 !py-2.5"
-            icon={<Sparkles className="w-4 h-4 text-indigo-500" />}
+            onClick={handleLocalAccess}
+            className="w-full text-indigo-700 dark:text-indigo-400 !py-2.5"
+            icon={<Sparkles className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />}
           >
-            Launch Instant Demo Sandbox
+            Continue with Local Browser Storage
           </GlassButton>
 
-          <div className="text-center text-xs text-zinc-500 dark:text-zinc-400 pt-2">
-            Don't have an account?{' '}
+          <div className="text-center text-xs text-slate-600 dark:text-slate-300 pt-2">
+            Don&apos;t have an account?{' '}
             <Link
               href="/auth/register"
               className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"

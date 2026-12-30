@@ -87,10 +87,10 @@ export const CSVImportModal: React.FC<CSVImportModalProps> = ({ isOpen, onClose 
       {isSuccess ? (
         <div className="py-12 flex flex-col items-center justify-center text-center space-y-3">
           <CheckCircle2 className="w-12 h-12 text-emerald-500 animate-bounce" />
-          <h4 className="text-lg font-semibold text-zinc-900 dark:text-white">
+          <h4 className="text-lg font-semibold text-slate-900 dark:text-white">
             Transactions Imported Successfully!
           </h4>
-          <p className="text-xs text-zinc-500">
+          <p className="text-xs text-slate-600">
             {parsedRows.length} transactions have been added to your ledger.
           </p>
         </div>
@@ -98,7 +98,7 @@ export const CSVImportModal: React.FC<CSVImportModalProps> = ({ isOpen, onClose 
         <div className="space-y-4">
           {/* Target Account Selector */}
           <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
+            <label className="text-xs font-medium text-slate-700 dark:text-slate-300">
               Select Destination Account
             </label>
             <select
@@ -107,7 +107,7 @@ export const CSVImportModal: React.FC<CSVImportModalProps> = ({ isOpen, onClose 
               className="glass-input w-full text-xs"
             >
               {accounts.map((acc) => (
-                <option key={acc.id} value={acc.id} className="dark:bg-zinc-900">
+                <option key={acc.id} value={acc.id} className="dark:bg-slate-900">
                   {acc.name} ({acc.bank_name || 'Account'})
                 </option>
               ))}
@@ -115,7 +115,7 @@ export const CSVImportModal: React.FC<CSVImportModalProps> = ({ isOpen, onClose 
           </div>
 
           {/* Upload Area */}
-          <div className="border-2 border-dashed border-zinc-200 dark:border-white/10 rounded-2xl p-6 text-center hover:border-indigo-500/50 transition-colors">
+          <div className="border-2 border-dashed border-slate-200 dark:border-white/10 rounded-2xl p-6 text-center hover:border-indigo-500/50 transition-colors">
             <input
               type="file"
               accept=".csv"
@@ -130,17 +130,17 @@ export const CSVImportModal: React.FC<CSVImportModalProps> = ({ isOpen, onClose 
               <div className="p-3 rounded-full bg-indigo-500/10 text-indigo-500">
                 <Upload className="w-6 h-6" />
               </div>
-              <span className="text-xs md:text-sm font-medium text-zinc-700 dark:text-zinc-200">
+              <span className="text-xs md:text-sm font-medium text-slate-800 dark:text-slate-100">
                 Click to browse CSV bank statement
               </span>
-              <span className="text-[11px] text-zinc-400">
+              <span className="text-[11px] text-slate-600">
                 Supports .csv files up to 10MB
               </span>
             </label>
           </div>
 
           <div className="flex items-center justify-between text-xs">
-            <span className="text-zinc-400">Want to test without a file?</span>
+            <span className="text-slate-600">Want to test without a file?</span>
             <button
               type="button"
               onClick={loadSampleCSV}
@@ -161,13 +161,13 @@ export const CSVImportModal: React.FC<CSVImportModalProps> = ({ isOpen, onClose 
           {parsedRows.length > 0 && (
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">
                   Preview ({parsedRows.length} transactions found in {fileName})
                 </span>
               </div>
-              <div className="max-h-56 overflow-y-auto rounded-xl border border-zinc-200/50 dark:border-white/10">
+              <div className="max-h-56 overflow-y-auto rounded-xl border border-slate-200 dark:border-white/10">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-zinc-100/60 dark:bg-zinc-900/60 text-zinc-400 uppercase text-[10px]">
+                  <thead className="bg-slate-100/60 dark:bg-slate-900/60 text-slate-600 uppercase text-[10px]">
                     <tr>
                       <th className="p-2">Date</th>
                       <th className="p-2">Description</th>
@@ -175,11 +175,11 @@ export const CSVImportModal: React.FC<CSVImportModalProps> = ({ isOpen, onClose 
                       <th className="p-2 text-right">Amount</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-zinc-200/40 dark:divide-white/5">
+                  <tbody className="divide-y divide-slate-200 dark:divide-white/5">
                     {parsedRows.map((row, idx) => (
                       <tr key={idx} className="hover:bg-white/5">
-                        <td className="p-2 text-zinc-500">{row.date}</td>
-                        <td className="p-2 font-medium text-zinc-800 dark:text-zinc-200 truncate max-w-xs">
+                        <td className="p-2 text-slate-600">{row.date}</td>
+                        <td className="p-2 font-medium text-slate-900 dark:text-slate-100 truncate max-w-xs">
                           {row.description}
                         </td>
                         <td className="p-2">
@@ -193,7 +193,7 @@ export const CSVImportModal: React.FC<CSVImportModalProps> = ({ isOpen, onClose 
                             {row.type}
                           </span>
                         </td>
-                        <td className="p-2 text-right font-medium text-zinc-900 dark:text-white">
+                        <td className="p-2 text-right font-medium text-slate-900 dark:text-white">
                           {formatINR(row.amount)}
                         </td>
                       </tr>

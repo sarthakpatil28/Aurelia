@@ -67,7 +67,7 @@ export const AddInvestmentModal: React.FC<AddInvestmentModalProps> = ({ isOpen, 
 
         <div className="grid grid-cols-2 gap-3">
           <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
+            <label className="text-xs font-medium text-slate-700 dark:text-slate-300">
               Asset Class
             </label>
             <select
@@ -75,14 +75,14 @@ export const AddInvestmentModal: React.FC<AddInvestmentModalProps> = ({ isOpen, 
               onChange={(e) => setType(e.target.value as InvestmentType)}
               className="glass-input w-full text-xs"
             >
-              <option value="mutual_fund" className="dark:bg-zinc-900">Mutual Fund (Equity/Debt)</option>
-              <option value="stock" className="dark:bg-zinc-900">Direct Indian Stock (NSE/BSE)</option>
-              <option value="gold" className="dark:bg-zinc-900">Gold / Sovereign Gold Bond (SGB)</option>
-              <option value="ppf" className="dark:bg-zinc-900">PPF (7.1% EEE Tax Free)</option>
-              <option value="epf" className="dark:bg-zinc-900">EPF (8.25% Retirement)</option>
-              <option value="nps" className="dark:bg-zinc-900">NPS Tier-1 (80CCD)</option>
-              <option value="fd" className="dark:bg-zinc-900">Fixed Deposit (FD)</option>
-              <option value="other" className="dark:bg-zinc-900">Other Asset</option>
+              <option value="mutual_fund" className="dark:bg-slate-900">Mutual Fund (Equity/Debt)</option>
+              <option value="stock" className="dark:bg-slate-900">Direct Indian Stock (NSE/BSE)</option>
+              <option value="gold" className="dark:bg-slate-900">Gold / Sovereign Gold Bond (SGB)</option>
+              <option value="ppf" className="dark:bg-slate-900">PPF (7.1% EEE Tax Free)</option>
+              <option value="epf" className="dark:bg-slate-900">EPF (8.25% Retirement)</option>
+              <option value="nps" className="dark:bg-slate-900">NPS Tier-1 (80CCD)</option>
+              <option value="fd" className="dark:bg-slate-900">Fixed Deposit (FD)</option>
+              <option value="other" className="dark:bg-slate-900">Other Asset</option>
             </select>
           </div>
 

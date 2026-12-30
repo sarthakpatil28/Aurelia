@@ -58,7 +58,7 @@ export const AddBudgetModal: React.FC<AddBudgetModalProps> = ({ isOpen, onClose 
         />
 
         <div className="flex flex-col gap-1.5">
-          <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
+          <label className="text-xs font-medium text-slate-700 dark:text-slate-300">
             Category
           </label>
           <select
@@ -67,7 +67,7 @@ export const AddBudgetModal: React.FC<AddBudgetModalProps> = ({ isOpen, onClose 
             className="glass-input w-full text-xs"
           >
             {expenseCategories.map((c) => (
-              <option key={c.id} value={c.id} className="dark:bg-zinc-900">
+              <option key={c.id} value={c.id} className="dark:bg-slate-900">
                 {c.name}
               </option>
             ))}
@@ -102,7 +102,7 @@ export const AddBudgetModal: React.FC<AddBudgetModalProps> = ({ isOpen, onClose 
             onChange={(e) => setRollover(e.target.checked)}
             className="rounded border-zinc-300 text-indigo-600 focus:ring-indigo-500"
           />
-          <label htmlFor="budget-rollover" className="text-xs text-zinc-600 dark:text-zinc-400 cursor-pointer">
+          <label htmlFor="budget-rollover" className="text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
             Rollover unspent balance to next month
           </label>
         </div>

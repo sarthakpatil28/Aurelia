@@ -38,9 +38,11 @@ export default function AssistantPage() {
     {
       id: 'msg-welcome',
       role: 'assistant',
-      content: `Hello ${userProfile.full_name}! I am your **Aurelia Financial Intelligence Advisor**.
+      content: `${userProfile.full_name ? `Hello ${userProfile.full_name}!` : 'Hello!'} I am your **Aurelia Financial Intelligence Advisor**.
 
-I have real-time visibility into your **${formatINR(netWorthSummary.netWorth)}** net worth, your **${financialHealth.total}/100** financial health rating, and your **${formatINR(monthlyCashflow.savings)}** monthly surplus.
+${netWorthSummary.totalAssets > 0 || transactions.length > 0
+  ? `I have real-time visibility into your **${formatINR(netWorthSummary.netWorth)}** net worth, your **${financialHealth.total}/100** financial health rating, and your **${formatINR(monthlyCashflow.savings)}** monthly surplus.`
+  : 'Once you add your accounts, transactions, or investments, I will analyze your real INR cash flow, tax-saving opportunities, and debt payoff strategies.'}
 
 How can I help optimize your money today? Tap one of the suggestions below or type your question.`,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
@@ -158,20 +160,20 @@ How can I help optimize your money today? Tap one of the suggestions below or ty
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-sm font-bold text-zinc-900 dark:text-white">
+                <h2 className="text-sm font-bold text-slate-900 dark:text-white">
                   Aurelia Financial Intelligence
                 </h2>
                 <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                   Live Vault Context Active
                 </span>
               </div>
-              <p className="text-xs text-zinc-400">
+              <p className="text-xs text-slate-600">
                 Auditing {formatINR(netWorthSummary.netWorth)} Net Worth • Indian Tax & Wealth Rules
               </p>
             </div>
           </div>
 
-          <div className="hidden sm:flex items-center gap-2 text-xs text-zinc-400">
+          <div className="hidden sm:flex items-center gap-2 text-xs text-slate-600">
             <Shield className="w-4 h-4 text-emerald-500" />
             <span>Private & Encrypted</span>
           </div>
@@ -196,18 +198,18 @@ How can I help optimize your money today? Tap one of the suggestions below or ty
                 className={`max-w-2xl rounded-2xl p-4 text-xs md:text-sm leading-relaxed ${
                   msg.role === 'user'
                     ? 'bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow-md'
-                    : 'glass-card border border-white/20 dark:border-white/10 text-zinc-800 dark:text-zinc-200 shadow-sm'
+                    : 'glass-card border border-white/20 dark:border-white/10 text-slate-900 dark:text-slate-100 shadow-sm'
                 }`}
               >
                 <div className="whitespace-pre-wrap space-y-2">{msg.content}</div>
 
                 {msg.suggestions && msg.suggestions.length > 0 && (
-                  <div className="mt-4 pt-3 border-t border-zinc-200/50 dark:border-white/10 flex flex-wrap gap-1.5">
+                  <div className="mt-4 pt-3 border-t border-slate-200 dark:border-white/10 flex flex-wrap gap-1.5">
                     {msg.suggestions.map((s) => (
                       <button
                         key={s}
                         onClick={() => handleSend(s)}
-                        className="text-[11px] font-medium px-2.5 py-1 rounded-xl bg-zinc-100 dark:bg-white/5 hover:bg-indigo-500/10 hover:text-indigo-600 dark:hover:text-indigo-400 border border-zinc-200/50 dark:border-white/10 transition-colors text-left"
+                        className="text-[11px] font-medium px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-indigo-500/10 hover:text-indigo-600 dark:hover:text-indigo-400 border border-slate-200 dark:border-white/10 transition-colors text-left"
                       >
                         {s}
                       </button>
@@ -215,13 +217,13 @@ How can I help optimize your money today? Tap one of the suggestions below or ty
                   </div>
                 )}
 
-                <div className="mt-2 text-[10px] text-zinc-400 text-right">
+                <div className="mt-2 text-[10px] text-slate-600 text-right">
                   {msg.timestamp}
                 </div>
               </div>
 
               {msg.role === 'user' && (
-                <div className="w-8 h-8 rounded-xl bg-zinc-200 dark:bg-zinc-800 flex items-center justify-center shrink-0 mt-1 text-zinc-600 dark:text-zinc-300">
+                <div className="w-8 h-8 rounded-xl bg-zinc-200 dark:bg-slate-800 flex items-center justify-center shrink-0 mt-1 text-slate-700 dark:text-slate-200">
                   <User className="w-4 h-4" />
                 </div>
               )}
@@ -233,7 +235,7 @@ How can I help optimize your money today? Tap one of the suggestions below or ty
               <div className="w-8 h-8 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center shrink-0 mt-1">
                 <Bot className="w-4 h-4" />
               </div>
-              <div className="glass-card p-4 rounded-2xl text-xs text-zinc-400 flex items-center gap-2">
+              <div className="glass-card p-4 rounded-2xl text-xs text-slate-600 flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-indigo-500 animate-ping" />
                 <span>Auditing financial ledger & running mathematical simulations...</span>
               </div>
@@ -269,7 +271,7 @@ How can I help optimize your money today? Tap one of the suggestions below or ty
             </GlassButton>
           </form>
 
-          <p className="text-[10px] text-center text-zinc-400">
+          <p className="text-[10px] text-center text-slate-600">
             Aurelia AI provides educational insights based on your actual records. Not SEBI registered investment advice.
           </p>
         </div>

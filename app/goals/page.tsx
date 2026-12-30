@@ -56,10 +56,10 @@ export default function GoalsPage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
               Goals & Emergency Fund Planner
             </h1>
-            <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
               Guaranteed liquidity runway and milestone-based wealth accumulation.
             </p>
           </div>
@@ -76,7 +76,7 @@ export default function GoalsPage() {
 
         {/* Emergency Fund Hero Banner */}
         <GlassCard className="!p-6 bg-gradient-to-br from-emerald-500/10 via-teal-500/5 to-transparent border-emerald-500/25">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-6 border-b border-zinc-200/50 dark:border-white/10">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-6 border-b border-slate-200 dark:border-white/10">
             <div className="space-y-2">
               <div className="flex items-center gap-2">
                 <span className="p-2 rounded-xl bg-emerald-500/20 text-emerald-600 dark:text-emerald-400">
@@ -86,17 +86,17 @@ export default function GoalsPage() {
                   Emergency Liquidity Fortress
                 </span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
                 {runwayMonths} Months of Expenses Protected
               </h2>
-              <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 max-w-xl">
+              <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 max-w-xl">
                 Based on your current burn of {formatINR(monthlyBurn)}/month, your liquid bank reserves ({formatINR(liquidCash)}) cover your household completely without needing debt.
               </p>
             </div>
 
             <div className="text-right">
-              <span className="text-xs text-zinc-400">Recommended 6-Mo Reserve</span>
-              <div className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white mt-0.5">
+              <span className="text-xs text-slate-600">Recommended 6-Mo Reserve</span>
+              <div className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-0.5">
                 {formatINR(monthlyBurn * 6)}
               </div>
             </div>
@@ -105,7 +105,7 @@ export default function GoalsPage() {
           {emergencyGoal && (
             <div className="mt-4 space-y-2">
               <div className="flex justify-between text-xs font-medium">
-                <span className="text-zinc-500">Fund Progress: {formatINR(emergencyGoal.current_amount)} of {formatINR(emergencyGoal.target_amount)}</span>
+                <span className="text-slate-600">Fund Progress: {formatINR(emergencyGoal.current_amount)} of {formatINR(emergencyGoal.target_amount)}</span>
                 <span className="text-emerald-600 dark:text-emerald-400 font-bold">
                   {((emergencyGoal.current_amount / emergencyGoal.target_amount) * 100).toFixed(0)}% Funded
                 </span>
@@ -121,7 +121,7 @@ export default function GoalsPage() {
 
         {/* Milestone Goals Grid */}
         <div className="space-y-3">
-          <h3 className="text-sm font-bold text-zinc-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
+          <h3 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
             <Target className="w-4 h-4 text-indigo-500" /> Milestone Wealth Targets
           </h3>
 
@@ -139,11 +139,11 @@ export default function GoalsPage() {
                           <Target className="w-5 h-5" />
                         </div>
                         <div>
-                          <h4 className="text-sm font-bold text-zinc-900 dark:text-white">
+                          <h4 className="text-sm font-bold text-slate-900 dark:text-white">
                             {goal.name}
                           </h4>
                           {goal.target_date && (
-                            <span className="text-[11px] text-zinc-400">
+                            <span className="text-[11px] text-slate-600">
                               Target: {formatDateIN(goal.target_date)}
                             </span>
                           )}
@@ -152,24 +152,24 @@ export default function GoalsPage() {
 
                       <button
                         onClick={() => deleteGoal(goal.id)}
-                        className="opacity-0 group-hover:opacity-100 p-1.5 rounded-lg text-zinc-400 hover:text-red-500 transition-all"
+                        className="opacity-0 group-hover:opacity-100 p-1.5 rounded-lg text-slate-600 hover:text-red-500 transition-all"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
 
                     {goal.description && (
-                      <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-3 line-clamp-2">
+                      <p className="text-xs text-slate-600 dark:text-slate-300 mt-3 line-clamp-2">
                         {goal.description}
                       </p>
                     )}
 
                     <div className="mt-4 space-y-1.5">
                       <div className="flex justify-between text-xs">
-                        <span className="font-bold text-zinc-900 dark:text-white">
+                        <span className="font-bold text-slate-900 dark:text-white">
                           {formatINR(goal.current_amount)}
                         </span>
-                        <span className="text-zinc-400">
+                        <span className="text-slate-600">
                           Goal: {formatINR(goal.target_amount)}
                         </span>
                       </div>
@@ -177,8 +177,8 @@ export default function GoalsPage() {
                     </div>
                   </div>
 
-                  <div className="mt-5 pt-3 border-t border-zinc-200/50 dark:border-white/5 flex items-center justify-between">
-                    <span className="text-[11px] text-zinc-400">
+                  <div className="mt-5 pt-3 border-t border-slate-200 dark:border-white/5 flex items-center justify-between">
+                    <span className="text-[11px] text-slate-600">
                       {remaining === 0 ? 'Goal Achieved! 🎉' : `Need ${formatINR(remaining)}`}
                     </span>
                     <button

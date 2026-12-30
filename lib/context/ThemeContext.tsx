@@ -11,24 +11,25 @@ interface ThemeContextType {
 }
 
 const ThemeContext = createContext<ThemeContextType>({
-  theme: 'dark',
+  theme: 'light',
   toggleTheme: () => {},
   setTheme: () => {},
 });
 
 export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
-  const [theme, setThemeState] = useState<Theme>('dark');
+  const [theme, setThemeState] = useState<Theme>('light');
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     const saved = localStorage.getItem('aurelia_theme') as Theme | null;
-    if (saved === 'light' || saved === 'dark') {
-      setThemeState(saved);
-      document.documentElement.classList.toggle('dark', saved === 'dark');
-    } else {
-      // Default to dark for premium Apple liquid glass vibe
+    // Default to light theme for maximum clarity and readability
+    if (saved === 'dark') {
       setThemeState('dark');
       document.documentElement.classList.add('dark');
+    } else {
+      setThemeState('light');
+      document.documentElement.classList.remove('dark');
+      localStorage.setItem('aurelia_theme', 'light');
     }
     setMounted(true);
   }, []);
@@ -40,7 +41,7 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   };
 
   const toggleTheme = () => {
-    const next = theme === 'dark' ? 'light' : 'dark';
+    const next = theme === 'light' ? 'dark' : 'light';
     setTheme(next);
   };
 

@@ -88,7 +88,7 @@ export const AddSIPModal: React.FC<AddSIPModalProps> = ({ isOpen, onClose }) => 
           />
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
+            <label className="text-xs font-medium text-slate-700 dark:text-slate-300">
               Debiting Account
             </label>
             <select
@@ -97,7 +97,7 @@ export const AddSIPModal: React.FC<AddSIPModalProps> = ({ isOpen, onClose }) => 
               className="glass-input w-full text-xs"
             >
               {accounts.map((acc) => (
-                <option key={acc.id} value={acc.id} className="dark:bg-zinc-900">
+                <option key={acc.id} value={acc.id} className="dark:bg-slate-900">
                   {acc.name}
                 </option>
               ))}

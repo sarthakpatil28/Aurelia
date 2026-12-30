@@ -18,24 +18,24 @@ export const GlassInput: React.FC<GlassInputProps> = ({
   return (
     <div className="flex flex-col gap-1.5 w-full">
       {label && (
-        <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
+        <label className="text-xs font-bold text-slate-700 dark:text-slate-200">
           {label}
         </label>
       )}
       <div className="relative flex items-center">
         {icon && (
-          <span className="absolute left-3 text-zinc-400 dark:text-zinc-500 pointer-events-none">
+          <span className="absolute left-3 text-slate-500 dark:text-slate-400 pointer-events-none">
             {icon}
           </span>
         )}
         <input
           className={`glass-input w-full ${icon ? 'pl-9' : 'pl-3'} ${
-            error ? 'border-red-500/60 focus:border-red-500' : ''
+            error ? 'border-red-500 focus:border-red-600' : ''
           } ${className}`}
           {...props}
         />
       </div>
-      {error && <span className="text-xs text-red-500 mt-0.5">{error}</span>}
+      {error && <span className="text-xs font-semibold text-red-600 mt-0.5">{error}</span>}
     </div>
   );
 };

@@ -95,10 +95,10 @@ export default function TransactionsPage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
               Transactions Ledger
             </h1>
-            <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
               Complete audited history of Indian bank, UPI, card and cash records.
             </p>
           </div>
@@ -133,20 +133,20 @@ export default function TransactionsPage() {
 
         {/* Filter Summary Strip */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div className="p-4 rounded-2xl bg-zinc-100/60 dark:bg-white/5 border border-zinc-200/50 dark:border-white/5">
-            <span className="text-xs text-zinc-500 dark:text-zinc-400">Total Filtered Inflow</span>
+          <div className="p-4 rounded-2xl bg-slate-100/60 dark:bg-white/5 border border-slate-200 dark:border-white/5">
+            <span className="text-xs text-slate-600 dark:text-slate-300">Total Filtered Inflow</span>
             <div className="text-xl font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">
               +{formatINR(totalIncome)}
             </div>
           </div>
-          <div className="p-4 rounded-2xl bg-zinc-100/60 dark:bg-white/5 border border-zinc-200/50 dark:border-white/5">
-            <span className="text-xs text-zinc-500 dark:text-zinc-400">Total Filtered Outflow</span>
+          <div className="p-4 rounded-2xl bg-slate-100/60 dark:bg-white/5 border border-slate-200 dark:border-white/5">
+            <span className="text-xs text-slate-600 dark:text-slate-300">Total Filtered Outflow</span>
             <div className="text-xl font-bold text-rose-600 dark:text-rose-400 mt-0.5">
               -{formatINR(totalExpense)}
             </div>
           </div>
-          <div className="p-4 rounded-2xl bg-zinc-100/60 dark:bg-white/5 border border-zinc-200/50 dark:border-white/5">
-            <span className="text-xs text-zinc-500 dark:text-zinc-400">Net Flow</span>
+          <div className="p-4 rounded-2xl bg-slate-100/60 dark:bg-white/5 border border-slate-200 dark:border-white/5">
+            <span className="text-xs text-slate-600 dark:text-slate-300">Net Flow</span>
             <div className={`text-xl font-bold mt-0.5 ${totalIncome >= totalExpense ? 'text-indigo-600 dark:text-indigo-400' : 'text-rose-500'}`}>
               {formatINR(totalIncome - totalExpense)}
             </div>
@@ -158,7 +158,7 @@ export default function TransactionsPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
             {/* Search */}
             <div className="relative sm:col-span-2">
-              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400" />
+              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-600" />
               <input
                 type="text"
                 placeholder="Search description, reference, notes..."
@@ -174,9 +174,9 @@ export default function TransactionsPage() {
               onChange={(e) => setSelectedType(e.target.value)}
               className="glass-input text-xs"
             >
-              <option value="all" className="dark:bg-zinc-900">All Transaction Types</option>
-              <option value="expense" className="dark:bg-zinc-900">Expense Only</option>
-              <option value="income" className="dark:bg-zinc-900">Income Only</option>
+              <option value="all" className="dark:bg-slate-900">All Transaction Types</option>
+              <option value="expense" className="dark:bg-slate-900">Expense Only</option>
+              <option value="income" className="dark:bg-slate-900">Income Only</option>
             </select>
 
             {/* Account */}
@@ -185,9 +185,9 @@ export default function TransactionsPage() {
               onChange={(e) => setSelectedAccount(e.target.value)}
               className="glass-input text-xs"
             >
-              <option value="all" className="dark:bg-zinc-900">All Accounts</option>
+              <option value="all" className="dark:bg-slate-900">All Accounts</option>
               {accounts.map((acc) => (
-                <option key={acc.id} value={acc.id} className="dark:bg-zinc-900">
+                <option key={acc.id} value={acc.id} className="dark:bg-slate-900">
                   {acc.name}
                 </option>
               ))}
@@ -199,10 +199,10 @@ export default function TransactionsPage() {
               onChange={(e) => setSortBy(e.target.value as any)}
               className="glass-input text-xs"
             >
-              <option value="date_desc" className="dark:bg-zinc-900">Date: Newest First</option>
-              <option value="date_asc" className="dark:bg-zinc-900">Date: Oldest First</option>
-              <option value="amount_desc" className="dark:bg-zinc-900">Amount: Highest First</option>
-              <option value="amount_asc" className="dark:bg-zinc-900">Amount: Lowest First</option>
+              <option value="date_desc" className="dark:bg-slate-900">Date: Newest First</option>
+              <option value="date_asc" className="dark:bg-slate-900">Date: Oldest First</option>
+              <option value="amount_desc" className="dark:bg-slate-900">Amount: Highest First</option>
+              <option value="amount_asc" className="dark:bg-slate-900">Amount: Lowest First</option>
             </select>
           </div>
         </GlassCard>
@@ -211,7 +211,7 @@ export default function TransactionsPage() {
         <GlassCard className="!p-0 overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-zinc-100/70 dark:bg-zinc-900/70 text-zinc-400 uppercase text-[10px] tracking-wider border-b border-zinc-200/50 dark:border-white/5">
+              <thead className="bg-slate-100 dark:bg-slate-900/70 text-slate-600 uppercase text-[10px] tracking-wider border-b border-slate-200 dark:border-white/5">
                 <tr>
                   <th className="p-3.5 pl-5">Date</th>
                   <th className="p-3.5">Narration / Entity</th>
@@ -221,10 +221,10 @@ export default function TransactionsPage() {
                   <th className="p-3.5 pr-5 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-200/40 dark:divide-white/5">
+              <tbody className="divide-y divide-slate-200 dark:divide-white/5">
                 {filteredTransactions.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="text-center py-12 text-zinc-400">
+                    <td colSpan={6} className="text-center py-12 text-slate-600">
                       No transactions match the selected filters.
                     </td>
                   </tr>
@@ -234,29 +234,29 @@ export default function TransactionsPage() {
                       key={tx.id}
                       className="hover:bg-zinc-50/50 dark:hover:bg-white/[0.02] transition-colors group"
                     >
-                      <td className="p-3.5 pl-5 text-zinc-500 whitespace-nowrap">
+                      <td className="p-3.5 pl-5 text-slate-600 whitespace-nowrap">
                         {formatDateIN(tx.date)}
                       </td>
                       <td className="p-3.5">
-                        <div className="font-semibold text-zinc-900 dark:text-zinc-100 max-w-xs truncate">
+                        <div className="font-semibold text-slate-900 dark:text-zinc-100 max-w-xs truncate">
                           {tx.description}
                         </div>
                         {tx.notes && (
-                          <div className="text-[11px] text-zinc-400 truncate max-w-xs mt-0.5">
+                          <div className="text-[11px] text-slate-600 truncate max-w-xs mt-0.5">
                             {tx.notes}
                           </div>
                         )}
                       </td>
                       <td className="p-3.5 whitespace-nowrap">
-                        <div className="text-zinc-700 dark:text-zinc-300 font-medium">
+                        <div className="text-slate-800 dark:text-slate-200 font-medium">
                           {getAccountName(tx.account_id)}
                         </div>
-                        <span className="text-[10px] uppercase font-bold text-zinc-400">
+                        <span className="text-[10px] uppercase font-bold text-slate-600">
                           {tx.payment_method}
                         </span>
                       </td>
                       <td className="p-3.5 whitespace-nowrap">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-zinc-100 dark:bg-white/5 text-zinc-700 dark:text-zinc-300 border border-zinc-200/50 dark:border-white/10">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 dark:bg-white/5 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-white/10">
                           {getCategoryName(tx.category_id)}
                         </span>
                       </td>
@@ -265,7 +265,7 @@ export default function TransactionsPage() {
                           className={`font-bold ${
                             tx.type === 'income'
                               ? 'text-emerald-600 dark:text-emerald-400'
-                              : 'text-zinc-900 dark:text-white'
+                              : 'text-slate-900 dark:text-white'
                           }`}
                         >
                           {tx.type === 'income' ? '+' : '-'}{formatINR(tx.amount)}
@@ -275,7 +275,7 @@ export default function TransactionsPage() {
                         <button
                           onClick={() => deleteTransaction(tx.id)}
                           title="Delete entry"
-                          className="opacity-0 group-hover:opacity-100 p-1.5 rounded-lg text-zinc-400 hover:text-red-500 hover:bg-red-500/10 transition-all"
+                          className="opacity-0 group-hover:opacity-100 p-1.5 rounded-lg text-slate-600 hover:text-red-500 hover:bg-red-500/10 transition-all"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>

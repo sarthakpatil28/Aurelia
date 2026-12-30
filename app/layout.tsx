@@ -4,9 +4,9 @@ import { ThemeProvider } from '@/lib/context/ThemeContext';
 import { FinanceProvider } from '@/lib/context/FinanceContext';
 
 export const metadata: Metadata = {
-  title: 'AURELIA — Sovereign Personal Finance for India',
+  title: 'AURELIA — Minimalist Personal Finance for India',
   description:
-    'Editorial Liquid Glass personal finance, INR net worth analytics, SIP compounding lab, and AI wealth advisor tailored for India.',
+    'A calm, Notion-inspired personal finance workspace for INR net worth, budgets, SIPs, and tax insights.',
 };
 
 export default function RootLayout({
@@ -16,12 +16,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="antialiased min-h-screen bg-[#f6f4ef] dark:bg-[#07090e] text-[#0b1120] dark:text-slate-100">
+      <body className="antialiased min-h-screen bg-white dark:bg-[#191919] text-[#37352f] dark:text-[#ebebea]">
         <ThemeProvider>
           <FinanceProvider>
-            {/* Ambient champagne & emerald liquid glow mesh */}
-            <div className="ambient-mesh" aria-hidden="true" />
-            <div className="relative z-10 flex min-h-screen flex-col">
+            <div className="relative flex min-h-screen flex-col">
               {children}
             </div>
           </FinanceProvider>

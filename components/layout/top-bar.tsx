@@ -25,29 +25,29 @@ export const TopBar: React.FC<TopBarProps> = ({ onOpenAddTransaction }) => {
   const unreadCount = notifications.filter((n) => !n.is_read).length;
 
   return (
-    <header className="sticky top-0 z-20 w-full h-16 border-b border-slate-200/90 dark:border-white/10 bg-[#fbfaf7]/90 dark:bg-[#0b0e16]/85 backdrop-blur-2xl px-4 md:px-8 flex items-center justify-between shadow-xs">
+    <header className="sticky top-0 z-20 w-full h-14 border-b border-[#e6e5e1] dark:border-[#2f2f2f] bg-white/95 dark:bg-[#191919]/95 backdrop-blur-sm px-4 md:px-8 flex items-center justify-between">
       {/* Search Bar / Quick Finder */}
       <div className="flex items-center gap-3 w-72 md:w-96">
         <div className="relative w-full">
-          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400" />
+          <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#787774] dark:text-[#8e8e8b]" />
           <input
             type="text"
             placeholder="Search transactions, accounts, budgets..."
-            className="w-full pl-9 pr-4 py-2 text-xs md:text-sm rounded-xl bg-white/90 hover:bg-white focus:bg-white dark:bg-slate-900 border border-slate-300 dark:border-white/10 focus:outline-none focus:border-amber-700 dark:focus:border-amber-400 text-slate-950 dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-400 font-medium transition-all"
+            className="w-full pl-8 pr-4 py-1.5 text-xs md:text-sm rounded-md bg-[#f7f6f3] hover:bg-[#efefec] focus:bg-white dark:bg-[#252525] border border-[#e6e5e1] dark:border-[#373737] focus:outline-none focus:border-[#37352f] dark:focus:border-[#8e8e8b] text-[#191918] dark:text-[#ebebea] placeholder:text-[#9b9a97] transition-colors"
           />
         </div>
       </div>
 
       {/* Right Controls */}
-      <div className="flex items-center gap-2 md:gap-4">
+      <div className="flex items-center gap-2 md:gap-3">
         {/* Safe-to-Spend Pill */}
         <div
           title="Safe to spend daily balance for the remainder of this month after all bills and emergency reserve"
-          className="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-emerald-50/90 dark:bg-emerald-500/10 border border-emerald-300 dark:border-emerald-500/30 text-xs shadow-xs"
+          className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#f7f6f3] dark:bg-[#252525] border border-[#e6e5e1] dark:border-[#2f2f2f] text-xs"
         >
-          <ShieldCheck className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
-          <span className="text-slate-700 dark:text-slate-300 font-semibold">Safe/Day:</span>
-          <span className="font-extrabold font-mono-num text-emerald-800 dark:text-emerald-400">
+          <ShieldCheck className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
+          <span className="text-[#5c5b57] dark:text-[#b4b4b2]">Safe/Day:</span>
+          <span className="font-semibold font-mono-num text-[#191918] dark:text-white">
             {formatINR(safeToSpend.daily)}
           </span>
         </div>

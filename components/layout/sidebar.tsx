@@ -48,24 +48,24 @@ export const Sidebar = () => {
   const { fyString } = getFinancialYear();
 
   return (
-    <aside className="hidden lg:flex flex-col w-72 h-screen sticky top-0 border-r border-slate-200 dark:border-white/10 bg-white/95 dark:bg-slate-950/80 backdrop-blur-2xl z-30 select-none shadow-xs">
+    <aside className="hidden lg:flex flex-col w-72 h-screen sticky top-0 border-r border-slate-200/90 dark:border-white/10 bg-[#fbfaf7]/95 dark:bg-[#0b0e16]/85 backdrop-blur-2xl z-30 select-none shadow-xs">
       {/* Brand Header */}
       <div className="p-6 pb-4 flex items-center justify-between border-b border-slate-200/80 dark:border-white/5">
         <Link href="/dashboard" className="flex items-center gap-3 group">
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-blue-500 flex items-center justify-center shadow-md shadow-indigo-500/25 border border-white/20 group-hover:scale-105 transition-transform">
-            <span className="text-white font-extrabold text-xl tracking-wider">A</span>
+          <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-amber-700 flex items-center justify-center shadow-md shadow-slate-900/20 border border-amber-400/30 group-hover:scale-105 transition-transform">
+            <span className="text-amber-300 font-serif-display italic font-bold text-2xl leading-none">A</span>
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-extrabold text-lg tracking-tight text-slate-900 dark:text-white">
+              <span className="font-extrabold text-lg tracking-[0.12em] text-slate-950 dark:text-white">
                 AURELIA
               </span>
             </div>
             <div className="flex items-center gap-1.5 mt-0.5">
-              <span className="text-[10px] uppercase tracking-wider font-bold px-1.5 py-0.2 rounded bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-500/20">
+              <span className="text-[10px] uppercase tracking-wider font-bold px-1.5 py-0.2 rounded bg-amber-100/80 dark:bg-amber-500/15 text-amber-900 dark:text-amber-300 border border-amber-300/80 dark:border-amber-500/25">
                 {fyString}
               </span>
-              <span className="text-[10px] text-slate-500 dark:text-slate-300 font-semibold">India</span>
+              <span className="text-[10px] text-slate-600 dark:text-slate-300 font-semibold">Wealth OS</span>
             </div>
           </div>
         </Link>
@@ -74,16 +74,16 @@ export const Sidebar = () => {
         <button
           onClick={toggleTheme}
           title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} mode`}
-          className="p-2 rounded-xl text-slate-700 hover:text-slate-900 dark:text-slate-200 dark:hover:text-white bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-900 border border-slate-200 dark:border-white/5 transition-all hover:scale-105 cursor-pointer"
+          className="p-2 rounded-xl text-slate-700 hover:text-slate-950 dark:text-slate-200 dark:hover:text-white bg-white hover:bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-white/10 transition-all hover:scale-105 cursor-pointer shadow-xs"
         >
-          {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-indigo-600" />}
+          {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-800" />}
         </button>
       </div>
 
       {/* Navigation Links */}
       <div className="flex-1 overflow-y-auto px-4 py-4 space-y-1">
-        <div className="text-[11px] font-bold text-slate-500 dark:text-slate-300 uppercase tracking-wider px-3 mb-2">
-          Financial Hub
+        <div className="text-[10px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-[0.12em] px-3 mb-2">
+          Private Ledger
         </div>
 
         {NAV_ITEMS.map((item) => {
@@ -96,23 +96,27 @@ export const Sidebar = () => {
               href={item.href}
               className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all group ${
                 isActive
-                  ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-500/25 shadow-xs'
-                  : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100/90 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-slate-900 text-white dark:bg-amber-500/15 dark:text-amber-300 border border-slate-900 dark:border-amber-500/30 shadow-sm'
+                  : 'text-slate-700 dark:text-slate-300 hover:bg-white/90 dark:hover:bg-white/5 hover:text-slate-950 dark:hover:text-white'
               }`}
             >
               <div className="flex items-center gap-3">
                 <Icon
                   className={`w-4 h-4 transition-colors ${
                     isActive
-                      ? 'text-indigo-600 dark:text-indigo-400'
-                      : 'text-slate-500 dark:text-slate-300 group-hover:text-slate-900 dark:group-hover:text-zinc-200'
+                      ? 'text-amber-300 dark:text-amber-400'
+                      : 'text-slate-500 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white'
                   }`}
                 />
                 <span>{item.name}</span>
               </div>
 
               {item.badge && (
-                <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-indigo-600 text-white shadow-xs">
+                <span className={`text-[10px] font-extrabold px-1.5 py-0.5 rounded-full shadow-xs ${
+                  isActive
+                    ? 'bg-amber-400 text-slate-950'
+                    : 'bg-slate-900 text-amber-300 dark:bg-amber-500/20 dark:text-amber-300'
+                }`}>
                   {item.badge}
                 </span>
               )}

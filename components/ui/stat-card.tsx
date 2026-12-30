@@ -35,13 +35,13 @@ export const StatCard: React.FC<StatCardProps> = ({
       className="flex flex-col justify-between cursor-default"
     >
       <div className="flex items-center justify-between gap-3 mb-3">
-        <span className="text-xs md:text-sm font-bold text-slate-700 dark:text-slate-200">
+        <span className="text-[11px] uppercase tracking-[0.08em] font-bold text-slate-700 dark:text-slate-300">
           {title}
         </span>
         <div className="flex items-center gap-2">
           {badge}
           {icon && (
-            <div className={`p-2.5 rounded-xl ${iconBg} shrink-0`}>
+            <div className={`p-2.5 rounded-xl border border-slate-200/80 dark:border-white/10 ${iconBg} shrink-0`}>
               {icon}
             </div>
           )}
@@ -49,7 +49,7 @@ export const StatCard: React.FC<StatCardProps> = ({
       </div>
 
       <div>
-        <div className="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+        <div className="text-2xl md:text-[28px] font-extrabold tracking-tight text-slate-950 dark:text-white font-mono-num">
           {value}
         </div>
 
